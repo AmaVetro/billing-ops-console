@@ -37,7 +37,11 @@ que hace que al usar al button Cerrar sesión, se ejecute
 la action que está arriba suyo:
 
 "Dentro de un <form>, un botón type="submit" envía ese formulario, y React ejecuta la función 
-que pusiste en action.
+que pusiste en action (ahí en action comúnmente está algun handler como signOut, 
+usado con "await" ya que se requiere que dicho handler funcione asíncronamente, esperando
+la "promesa" desde el servidor. Recordar que muchos de estos handlers como signOut
+Son exportados directamente desde src/auth.ts, de ahí nacen, ya que auth.ts
+tiene conexión directa con prisma, y por ende con la db).
 Es HTML estándar más una capa de React 19 y Next.js:
 Al hacer clic en Cerrar sesión, el navegador envía el <form> que lo contiene, 
 porque el botón es type="submit".

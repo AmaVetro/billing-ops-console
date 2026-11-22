@@ -6,10 +6,14 @@ import { z } from "zod";
 import { prisma } from "@/infrastructure/db/prisma";
 
 const credentialsSchema = z.object({
+
+    //Zod (librería) validando todo en nuestro sistema:
     email: z.string().trim().regex(/^[^\s@]+@[^\s@]+$/),
     password: z.string().min(1),
     });
 
+    //Auth.ts exporta handlers como auth, signIn, signOut para que
+    //Sean usados dentro de botones o formularios a lo largo del sistema.
     export const { handlers, auth, signIn, signOut } = NextAuth({
     adapter: PrismaAdapter(prisma),
     session: { strategy: "jwt" },
