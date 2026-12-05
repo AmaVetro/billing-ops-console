@@ -1,19 +1,21 @@
-import { signOut } from "@/auth";
+import { auth, signOut } from "@/auth";
 import { Button } from "@/components/ui/button";
 import { PanelNav } from "@/components/panel-nav";
 
-export default function PanelLayout({
+export default async function PanelLayout({
     children,
     }: Readonly<{
     children: React.ReactNode;
     }>) {
+    const session = await auth();
+
     return (
-        <div className="flex min-h-screen">
-            <aside className="flex w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar p-4">
+        <div className="flex min-h-screen flex-col md:flex-row">
+            <aside className="flex shrink-0 flex-col border-b border-sidebar-border bg-sidebar p-4 md:w-64 md:border-b-0 md:border-r">
                 <p className="mb-4 px-3 text-sm font-semibold text-sidebar-foreground">
                 Billing Ops Console
                 </p>
-                <PanelNav />
+                <PanelNav canManageDunning={session?.user?.role === "ADMIN"} />
                 <form
                     className="mt-auto px-3 pt-4"
                     action={async () => {
@@ -26,7 +28,7 @@ export default function PanelLayout({
                     </Button>
                 </form>
             </aside>
-            <div className="flex-1 p-6">{children}</div>
+            <div className="min-w-0 flex-1 p-4 sm:p-6">{children}</div>
         </div>
     );
 }
