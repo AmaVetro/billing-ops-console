@@ -6,7 +6,7 @@ No es una pasarela de pagos ni una app para el cliente final: complementa Stripe
 
 **Demo desplegada:** [https://billing-ops-console.vercel.app/](https://billing-ops-console.vercel.app/)
 
-Estado actual: **Sprint 2**. El código incorpora login con credenciales, roles `ADMIN` y `OPERATOR` y rutas protegidas. La verificación del login en la demo de Vercel está pendiente.
+Estado actual: **Sprint 2**. El código incorpora login con credenciales, roles `ADMIN` y `OPERATOR` y rutas protegidas. El login y el control de acceso de ambos roles se verificaron en la demo de Vercel.
 
 ---
 
