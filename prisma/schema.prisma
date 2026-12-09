@@ -107,3 +107,17 @@ model VerificationToken {
 //A demás, porque es desechable, no necesita historicidad en la bd.
 //Podría ser una relación opcional entonces? Sí
 //Pero igualmente no se relacionan esas tablas: PORQUE EL MODELO OFICIAL LO DICE ASÍ.
+
+
+
+
+//Tabla para los eventos de Stripe que entrarán al sistema:
+model StripeEvent {
+  id              String    @id
+  type            String
+  payload         Json
+  processedAt     DateTime? @map("processed_at")
+  processingError String?   @map("processing_error")
+
+  @@map("stripe_events")
+}

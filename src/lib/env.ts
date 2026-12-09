@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const authSecretSchema = z.string().refine((value) => value.trim().length > 0);
+const nonEmptySecretSchema = z.string().refine((value) => value.trim().length > 0);
 const databaseUrlSchema = z
   .string()
   .trim()
@@ -15,7 +15,7 @@ const databaseUrlSchema = z
 //Zod para que lo valide:
 //(Segunda parte en auth.config.ts)
 export function getAuthSecret() {
-  const result = authSecretSchema.safeParse(
+  const result = nonEmptySecretSchema.safeParse(
     process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET,
   );
 
@@ -34,6 +34,18 @@ export function getDatabaseUrl() {
   if (!result.success) {
     throw new Error(
       "Configuración inválida: DATABASE_URL debe contener una URL de PostgreSQL válida.",
+    );
+  }
+
+  return result.data;
+}
+
+export function getStripeWebhookSecret() {
+  const result = nonEmptySecretSchema.safeParse(process.env.STRIPE_WEBHOOK_SECRET);
+
+  if (!result.success) {
+    throw new Error(
+      "Configuración inválida: STRIPE_WEBHOOK_SECRET debe contener un secreto no vacío.",
     );
   }
 
